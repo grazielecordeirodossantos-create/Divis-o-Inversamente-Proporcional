@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Divisão Diretamente Proporcional</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f6f7fb; padding:20px; }
+    .header { display:flex; align-items:center; gap:15px; margin-bottom:20px; }
+    .header img { height:50px; }
+    .header h1 { margin:0; font-size:22px; }
+
+    .progress-box { background:#fff; padding:12px; border-radius:10px; margin-bottom:25px; box-shadow:0 4px 10px rgba(0,0,0,0.05); }
+    .progress-bar { height:10px; background:#e0e0e0; border-radius:10px; overflow:hidden; margin-top:8px; }
+    .progress-fill { height:100%; width:0%; background:#6c5ce7; transition:0.3s; }
+
+    .questao { background:#fff; border-radius:12px; padding:20px; margin-bottom:20px; box-shadow:0 4px 10px rgba(0,0,0,0.05); }
+    .topo-questao { display:flex; justify-content:space-between; align-items:center; }
+    .numero { font-weight:bold; }
+
+    .dificuldade { padding:4px 10px; border-radius:20px; font-size:12px; font-weight:bold; color:#fff; }
+    .facil { background:#2ecc71; }
+    .medio { background:#f39c12; }
+    .dificil { background:#e74c3c; }
+
+    .fonte { font-size:12px; color:#555; margin:6px 0 12px 0; }
+
+    .alternativas label { display:block; background:#f1f3f8; padding:10px; border-radius:8px; margin-bottom:8px; cursor:pointer; transition: background-color 0.3s ease;}
+    .alternativas label:hover { background-color: #dfe6e9; }
+
+    .acoes { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
+    .acoes button, .acoes select { padding:6px 10px; border:none; border-radius:6px; font-size:12px; cursor:pointer; }
+    .acerto { background:#55efc4; }
+    .erro { background:#ff7675; color:#fff; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  
+  <button onclick="window.location.href='https://sites.google.com/view/listasdequestes/listas-de-matem%C3%A1tica';" 
+          style="margin-bottom: 20px; padding: 8px 16px; font-size: 14px; cursor: pointer;">Voltar</button>
+
+<button id="btn-todas-questoes" 
+        style="background:#6c5ce7; color:#fff; border:none; padding:8px 16px; font-size:14px; cursor:pointer; margin-bottom:20px; margin-left:10px;">
+  Ver todas as questões
+</button>
+
+<div id="lista-questoes" style="display:none; margin-bottom:20px;">
+  <!-- Números das questões aparecerão aqui -->
+</div>
+
+  <div class="header">
+    <img src=https://res.cloudinary.com/demx2vuon/image/upload/v1767187421/Logomarca_zev7vf.png alt="GB Cursos" />
+    <h1>Divisão Diretamente Proporcional</h1>
+  </div>
+
+  <div class="progress-box">
+    <strong>Progresso:</strong> <span id="contador">0</span>/12 concluídas
+    <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+  </div>
+  
+  <!-- Modal de finalização -->
+<div id="modal-final" style="
+  display: none; position: fixed; top:0; left:0; width: 100%; height: 100%; 
+  background: rgba(0,0,0,0.7); justify-content: center; align-items: center; z-index: 9999;
+">
+  <div style="
+    background:#fff; padding: 25px 30px; border-radius: 12px; max-width: 400px; width: 90%;
+    text-align: center; box-shadow: 0 0 15px rgba(0,0,0,0.3);
+  ">
+    <h2>Parabéns! Você concluiu a lista.</h2>
+    <p id="resultado-dificuldades" style="font-size: 16px; margin: 20px 0;"></p>
+    <button onclick="fecharModal()" style="
+      background:#6c5ce7; color:#fff; border:none; padding: 10px 20px; font-size: 14px;
+      cursor: pointer; border-radius: 6px;"
+    >Fechar</button>
+  </div>
+</div>
+
+
+<!-- QUESTÃO 01 -->
+<div class="questao" data-id="1" id="questao-1">
+  <div class="topo-questao">
+    <div class="numero">Questão 01</div>
+    <div class="dificuldade facil">Fácil</div>
+  </div>
+  <div class="fonte">CEFET MG 2011</div>
+  <p>
+    Uma herança de R$ 60.000,00 foi dividida entre três filhos A, B e C, de maneira inversamente proporcional às respectivas idades 10, 15 e 18 anos. A quantia, em reais, que o filho B recebeu foi
+  </p>
+  <div class="alternativas">
+    <label><input type="radio" name="q1" value="A">A) 12.000,00</label>
+    <label><input type="radio" name="q1" value="B">B) 14.000,00</label>
+    <label><input type="radio" name="q1" value="C">C) 18.000,00</label>
+    <label><input type="radio" name="q1" value="D">D) 27.000,00</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(1)">Concluí</button>
+    <button onclick="proximaQuestao(1)">Próxima questão</button>
+    <button onclick="questaoAnterior(1)">Questão anterior</button>
+    <button onclick="refazerQuestao(1)">Refazer</button>
+  </div>
+</div>
+
+<!-- QUESTÃO 02 -->
+<div class="questao" data-id="2" id="questao-2" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 02</div>
+    <div class="dificuldade facil">Fácil</div>
+  </div>
+  <div class="fonte">FAMEVAÇO 2016</div>
+  <p>
+    Profissional da gerência financeira de um hospital acabou de receber uma fatura no valor de R$ 2.260,00 e precisa dividi-lo entre 3 médicos prestadores de serviços do hospital. A divisão deve ser feita em partes inversamente proporcionais a 5, 2 e 10.<br>
+    Considerando essas premissas, assinale a alternativa que apresenta o valor CORRETO, que cada médico receberá, respectivamente.
+  </p>
+  <div class="alternativas">
+    <label><input type="radio" name="q2" value="A">A) R$ 565,00; R$ 1.412,50; R$ 282,50.</label>
+    <label><input type="radio" name="q2" value="B">B) R$ 365,00; R$ 1.505,00; R$ 390,00.</label>
+    <label><input type="radio" name="q2" value="C">C) R$ 282,50; R$ 1.412,59; R$ 565,00.</label>
+    <label><input type="radio" name="q2" value="D">D) R$ 390,00; R$ 1.505,00; R$ 365,00.</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(2)">Concluí</button>
+    <button onclick="proximaQuestao(2)">Próxima questão</button>
+    <button onclick="questaoAnterior(2)">Questão anterior</button>
+    <button onclick="refazerQuestao(2)">Refazer</button>
+  </div>
+</div>
+
+
+<!-- QUESTÃO 03 -->
+<div class="questao" data-id="3" id="questao-3" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 03</div>
+    <div class="dificuldade facil">Fácil</div>
+  </div>
+  <div class="fonte">Puccamp</div>
+  <p>
+    Uma mina d'água localiza-se na divisa de dois sítios. Os dois proprietários, Sr. Edson e Sr. José, resolveram construir, na saída da mina, uma caixa de água coberta e vão dividir as despesas entre si, em partes inversamente proporcionais às distâncias de suas casas em relação à mina.
+    Se as despesas totalizarem R$ 5.600,00 e se as casas do Sr. Edson e do Sr. José distam, respectivamente, 5 km e 3 km da mina, então a parte da despesa que caberá ao Sr. Edson é
+  </p>
+  <div class="alternativas">
+    <label><input type="radio" name="q3" value="A">A) R$ 1.900,00</label>
+    <label><input type="radio" name="q3" value="B">B) R$ 2.100,00</label>
+    <label><input type="radio" name="q3" value="C">C) R$ 2.200,00</label>
+    <label><input type="radio" name="q3" value="D">D) R$ 3.100,00</label>
+    <label><input type="radio" name="q3" value="E">E) R$ 3.500,00</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(3)">Concluí</button>
+    <button onclick="proximaQuestao(3)">Próxima questão</button>
+    <button onclick="questaoAnterior(3)">Questão anterior</button>
+    <button onclick="refazerQuestao(3)">Refazer</button>
+  </div>
+</div>
+
+<!-- QUESTÃO 04 -->
+<div class="questao" data-id="4" id="questao-4" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 04</div>
+    <div class="dificuldade facil">Fácil</div>
+  </div>
+  <div class="fonte">ENEM 2019</div>
+  <p>
+    Para contratar três máquinas que farão o reparo de via rurais de um município, a prefeitura elaborou um edital que entre outras cláusulas, previa:<br>
+    • Cada empresa interessada só pode cadastrar uma única máquina para concorrer ao edital;<br>
+    • O total de recursos destinados para contratar o conjunto das três máquinas é de R$ 31.000,00;<br>
+    • O valor a ser pago a cada empresa será inversamente proporcional à idade de uso da máquina cadastrada pela empresa para o presente edital.<br>
+    As três empresas vencedoras do edital cadastraram máquinas com 2, 3 e 5 anos de idade de uso.<br>
+    Quanto receberá a empresa que cadastrou a máquina com maior idade de uso?
+  </p>
+  <div class="alternativas">
+    <label><input type="radio" name="q4" value="A">A) R$ 3.100,00</label>
+    <label><input type="radio" name="q4" value="B">B) R$ 6.000,00</label>
+    <label><input type="radio" name="q4" value="C">C) R$ 6.200,00</label>
+    <label><input type="radio" name="q4" value="D">D) R$ 15.000,00</label>
+    <label><input type="radio" name="q4" value="E">E) R$ 15.500,00</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(4)">Concluí</button>
+    <button onclick="proximaQuestao(4)">Próxima questão</button>
+    <button onclick="questaoAnterior(4)">Questão anterior</button>
+    <button onclick="refazerQuestao(4)">Refazer</button>
+  </div>
+</div>
+
+<!-- QUESTÃO 05 -->
+<div class="questao" data-id="5" id="questao-5" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 05</div>
+    <div class="dificuldade medio">Médio</div>
+  </div>
+  <div class="fonte">Unesp</div>
+  <p>
+    Os professores de matemática e educação física de uma escola organizaram um campeonato de damas entre os alunos. Pelas regras do campeonato, cada colocação admitia apenas um ocupante. Para premiar os três primeiros colocados, a direção da escola comprou 310 chocolates, que foram divididos entre os 1.º, 2.º e 3.º colocados no campeonato, em quantidades inversamente proporcionais aos números 2, 3 e 5, respectivamente. As quantidades de chocolates recebidas pelos alunos premiados, em ordem crescente de colocação no campeonato, foram:
+  </p>
+  <div class="alternativas">
+    <label><input type="radio" name="q5" value="A">A) 155, 93 e 62.</label>
+    <label><input type="radio" name="q5" value="B">B) 155, 95 e 60.</label>
+    <label><input type="radio" name="q5" value="C">C) 150, 100 e 60.</label>
+    <label><input type="radio" name="q5" value="D">D) 150, 103 e 57.</label>
+    <label><input type="radio" name="q5" value="E">E) 150, 105 e 55.</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(5)">Concluí</button>
+    <button onclick="proximaQuestao(5)">Próxima questão</button>
+    <button onclick="questaoAnterior(5)">Questão anterior</button>
+    <button onclick="refazerQuestao(5)">Refazer</button>
+  </div>
+</div>
+
+<!-- QUESTÃO 06 -->
+<div class="questao" data-id="6" id="questao-6" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 06</div>
+    <div class="dificuldade medio">Médio</div>
+  </div>
+  <div class="fonte">FCC 2010</div>
+  <p>
+    Certa quantia foi dividida entre 3 pessoas em partes inversamente proporcionais à sua idade, ou seja 20, 25 e 32. Se a pessoa mais nova recebeu R$ 200.000,00, então a mais velha recebeu:
+  </p>
+  <div class="alternativas">
+    <label><input type="radio" name="q6" value="A">A) 180.000,00</label>
+    <label><input type="radio" name="q6" value="B">B) 160.000,00</label>
+    <label><input type="radio" name="q6" value="C">C) 128.000,00</label>
+    <label><input type="radio" name="q6" value="D">D) 125.000,00</label>
+    <label><input type="radio" name="q6" value="E">E) 120.000,00</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(6)">Concluí</button>
+    <button onclick="proximaQuestao(6)">Próxima questão</button>
+    <button onclick="questaoAnterior(6)">Questão anterior</button>
+    <button onclick="refazerQuestao(6)">Refazer</button>
+  </div>
+</div>
+
+<!-- QUESTÃO 07 -->
+<div class="questao" data-id="7" id="questao-7" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 07</div>
+    <div class="dificuldade medio">Médio</div>
+  </div>
+  <div class="fonte">FCC 2013</div>
+  <p>
+    O gerente de uma empresa decide dividir uma quantia em dinheiro entre 3 de seus funcionários, em partes inversamente proporcionais ao número de erros que eles tiveram na elaboração de uma determinada tarefa. O número de erros registrados para estes funcionários foram exatamente 2, 3 e 5.
+    Se o funcionário que recebeu o maior valor apresentou um valor de R$ 540,00 a mais que o funcionário que recebeu o menor valor, então o funcionário que teve 3 erros recebeu, em reais,
+  </p>
+  <div class="alternativas">
+    <label><input type="radio" name="q7" value="A">A) 540,00</label>
+    <label><input type="radio" name="q7" value="B">B) 720,00</label>
+    <label><input type="radio" name="q7" value="C">C) 600,00</label>
+    <label><input type="radio" name="q7" value="D">D) 840,00</label>
+    <label><input type="radio" name="q7" value="E">E) 450,00</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(7)">Concluí</button>
+    <button onclick="proximaQuestao(7)">Próxima questão</button>
+    <button onclick="questaoAnterior(7)">Questão anterior</button>
+    <button onclick="refazerQuestao(7)">Refazer</button>
+  </div>
+</div>
+
+
+<!-- QUESTÃO 08 -->
+<div class="questao" data-id="8" id="questao-8" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 08</div>
+    <div class="dificuldade medio">Médio</div>
+  </div>
+  <div class="fonte">FCC 2014</div>
+  <p>
+    Dividindo uma determinada quantia em dinheiro entre Arnaldo, Bento e Célio em partes inversamente proporcionais a 2, 3 e 5, respectivamente, observa-se que a pessoa que recebeu o maior valor apresentou um valor de R$ 72.000,00 a mais que a pessoa que recebeu o menor valor.
+    O valor que Bento recebeu é, em R$, igual a
+  </p>
+  <div class="alternativas">
+    <label><input type="radio" name="q8" value="A">A) 72.000,00</label>
+    <label><input type="radio" name="q8" value="B">B) 60.000,00</label>
+    <label><input type="radio" name="q8" value="C">C) 48.000,00</label>
+    <label><input type="radio" name="q8" value="D">D) 80.000,00</label>
+    <label><input type="radio" name="q8" value="E">E) 96.000,00</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(8)">Concluí</button>
+    <button onclick="proximaQuestao(8)">Próxima questão</button>
+    <button onclick="questaoAnterior(8)">Questão anterior</button>
+    <button onclick="refazerQuestao(8)">Refazer</button>
+  </div>
+</div>
+
+<!-- QUESTÃO 09 -->
+<div class="questao" data-id="9" id="questao-9" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 09</div>
+    <div class="dificuldade medio">Médio</div>
+  </div>
+  <div class="fonte">UERJ 2018</div>
+  <p>
+    Uma quantidade de balas foi dividida em exatamente duas partes: x, que é inversamente proporcional a 2, e y, que é inversamente proporcional a 3.<br>
+    A parte x corresponde a qual fração do total de balas? 
+  </p>
+  <div class="alternativas">
+    <label><input type="radio" name="q9" value="A">A) 3/5</label>
+    <label><input type="radio" name="q9" value="B">B) 2/5</label>
+    <label><input type="radio" name="q9" value="C">C) 1/6</label>
+    <label><input type="radio" name="q9" value="D">D) 5/6</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(9)">Concluí</button>
+    <button onclick="proximaQuestao(9)">Próxima questão</button>
+    <button onclick="questaoAnterior(9)">Questão anterior</button>
+    <button onclick="refazerQuestao(9)">Refazer</button>
+  </div>
+</div>
+
+<!-- QUESTÃO 10 -->
+<div class="questao" data-id="10" id="questao-10" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 10</div>
+    <div class="dificuldade dificil">Difícil</div>
+  </div>
+  <div class="fonte">Puccamp</div>
+  <p>
+    Certa empresa paga parcialmente um plano de saúde para seus funcionários. Ela contribui com uma quantia que é diretamente proporcional ao tempo de serviço do funcionário e inversamente proporcional a seu salário. Se, para um funcionário que trabalha há 10 anos e recebe R$ 1.200,00 de salário a empresa contribui com R$ 50,00, qual será a contribuição no caso de um funcionário cujo salário é de R$ 960,00 e tem 8 anos de serviço na empresa?
+  </p>
+  <div class="alternativas">
+    <label><input type="radio" name="q10" value="A">A) R$ 48,00</label>
+    <label><input type="radio" name="q10" value="B">B) R$ 50,00</label>
+    <label><input type="radio" name="q10" value="C">C) R$ 64,00</label>
+    <label><input type="radio" name="q10" value="D">D) R$ 72,00</label>
+    <label><input type="radio" name="q10" value="E">E) R$ 80,00</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(10)">Concluí</button>
+    <button onclick="proximaQuestao(10)">Próxima questão</button>
+    <button onclick="questaoAnterior(10)">Questão anterior</button>
+    <button onclick="refazerQuestao(10)">Refazer</button>
+  </div>
+</div>
+
+
+<!-- QUESTÃO 11 -->
+<div class="questao" data-id="11" id="questao-11" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 11</div>
+    <div class="dificuldade dificil">Difícil</div>
+  </div>
+  <div class="fonte">FAMEVAÇO 2012</div>
+  <p>
+    Um pai resolveu dividir a herança de R$ 380.000,00 para seus dois filhos, em partes diretamente proporcionais a 1/3 e 2/5 e, ao mesmo tempo, em partes inversamente proporcionais a 6 e 8. Quanto receberá cada filho?
+  </p>
+  <div class="alternativas">
+    <label><input type="radio" name="q11" value="A">180.000 e 200.000</label>
+    <label><input type="radio" name="q11" value="B">160.000 e 220.000</label>
+    <label><input type="radio" name="q11" value="C">210.000 e 170.000</label>
+    <label><input type="radio" name="q11" value="D">280.000 e 100.000</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(11)">Concluí</button>
+    <button onclick="proximaQuestao(11)">Próxima questão</button>
+    <button onclick="questaoAnterior(11)">Questão anterior</button>
+    <button onclick="refazerQuestao(11)">Refazer</button>
+  </div>
+</div>
+
+<!-- QUESTÃO 12 -->
+<div class="questao" data-id="12" id="questao-12" style="display:none;">
+  <div class="topo-questao">
+    <div class="numero">Questão 12</div>
+    <div class="dificuldade dificil">Difícil</div>
+  </div>
+  <div class="fonte">FCC 2002</div>
+  <p>
+    Na tabela abaixo têm-se as idades e os tempos de serviço de três soldados na corporação, que devem dividir entre si um certo número de fichas cadastrais para verificação.<br><br>
+    Se o número de fichas for 504 e a divisão for feita em partes diretamente proporcionais às suas respectivas idades, mas inversamente proporcionais aos seus respectivos tempos de serviço na corporação, o número de fichas que caberá a:
+  </p>
+  <div style="text-align:center; margin: 15px 0;">
+    <!-- Insira a imagem aqui -->
+    <img src="https://res.cloudinary.com/demx2vuon/image/upload/v1769860204/associated-text-923a100e948cc15b958296fe3201221e44d7af0913e8f1c29d86a19999c9c9e9-34-0_m8suwg.jpg" alt="Tabela de idades e tempos de serviço" style="max-width: 100%; height: auto; border: 1px solid #ccc; border-radius:8px;" />
+  </div>
+  <div class="alternativas">
+    <label><input type="radio" name="q12" value="A">A) Daniel é 180.</label>
+    <label><input type="radio" name="q12" value="B">B) Manoel é 176.</label>
+    <label><input type="radio" name="q12" value="C">C) Daniel é 170.</label>
+    <label><input type="radio" name="q12" value="D">D) Manoel é 160.</label>
+    <label><input type="radio" name="q12" value="E">E) Daniel é 162.</label>
+  </div>
+  <div class="acoes">
+    <button class="acerto" onclick="concluir(12)">Concluí</button>
+    <button onclick="proximaQuestao(12)">Próxima questão</button>
+    <button onclick="questaoAnterior(12)">Questão anterior</button>
+    <button onclick="refazerQuestao(12)">Refazer</button>
+  </div>
+</div>
+
+<script>
+  const storageKey = 'listaDivisaoProporcional';
+
+  let concluidas = 0;
+  const total = 12;
+
+  const gabaritos = {
+    1: 'C', 2: 'A', 3: 'B', 4: 'B', 5: 'C', 6: 'D', 7: 'C', 8: 'D', 9: 'A',
+    10: 'B', 11: 'A', 12: 'E'
+  };
+
+  const dificuldades = {
+    1: 'facil', 2: 'facil', 3: 'facil', 4: 'facil', 5: 'medio', 6: 'medio',
+    7: 'medio', 8: 'medio', 9: 'medio', 10: 'dificil', 11: 'dificil', 12: 'dificil'
+  };
+
+  let respostas = {};
+
+  // Salva o estado atual no localStorage
+  function salvarEstado() {
+    localStorage.setItem(storageKey, JSON.stringify({ respostas, concluidas }));
+  }
+
+  // Restaura o estado do localStorage
+  function restaurarEstado() {
+    const estadoSalvo = localStorage.getItem(storageKey);
+    if (!estadoSalvo) return;
+
+    const estado = JSON.parse(estadoSalvo);
+    if (!estado.respostas) return;
+
+    respostas = estado.respostas;
+    concluidas = estado.concluidas || 0;
+
+    for (const idStr in respostas) {
+      const id = parseInt(idStr);
+      const resp = respostas[id];
+      if (resp.concluida) {
+        const questao = document.querySelector(`.questao[data-id='${id}']`);
+        if (!questao) continue;
+
+        const radios = questao.querySelectorAll('input[type="radio"]');
+        radios.forEach(radio => {
+          radio.checked = radio.value === resp.resposta;
+          radio.disabled = true;
+          const label = radio.parentElement;
+          label.style.backgroundColor = '';
+        });
+
+        // Destacar a resposta correta e incorreta
+        const correta = gabaritos[id];
+        radios.forEach(radio => {
+          const label = radio.parentElement;
+          if (radio.value === correta) {
+            label.style.backgroundColor = '#55efc4';
+          }
+          if (radio.checked && radio.value !== correta) {
+            label.style.backgroundColor = '#ff7675';
+          }
+        });
+      }
+    }
+  }
+
+  function atualizar() {
+    document.getElementById('contador').innerText = concluidas;
+    document.getElementById('progress').style.width = (concluidas / total * 100) + '%';
+  }
+
+  function mostrarModalResultados() {
+    let facilAcertos = 0;
+    let medioAcertos = 0;
+    let dificilAcertos = 0;
+    let erradas = 0;
+
+    for (let id = 1; id <= total; id++) {
+      const resp = respostas[id];
+      if (resp && resp.concluida) {
+        const correta = gabaritos[id];
+        if (resp.resposta === correta) {
+          const dif = dificuldades[id];
+          if (dif === 'facil') facilAcertos++;
+          else if (dif === 'medio') medioAcertos++;
+          else if (dif === 'dificil') dificilAcertos++;
+        } else {
+          erradas++;
+        }
+      }
+    }
+
+    const resultadoElem = document.getElementById('resultado-dificuldades');
+    resultadoElem.innerHTML = `
+      Acertos por dificuldade:<br>
+      <strong>Fáceis:</strong> ${facilAcertos} <br>
+      <strong>Médias:</strong> ${medioAcertos} <br>
+      <strong>Difíceis:</strong> ${dificilAcertos} <br>
+      <strong>Total errado:</strong> ${erradas}
+    `;
+
+    document.getElementById('modal-final').style.display = 'flex';
+
+    confetti({
+      particleCount: 150,
+      spread: 70,
+      origin: { y: 0.6 }
+    });
+  }
+
+  function fecharModal() {
+    document.getElementById('modal-final').style.display = 'none';
+  }
+
+  function verificarFinalizacao() {
+    if (concluidas === total) {
+      mostrarModalResultados();
+    }
+  }
+
+  function concluir(id) {
+    const questao = document.querySelector(`.questao[data-id='${id}']`);
+    const radios = questao.querySelectorAll('input[type="radio"]');
+    let respostaSelecionada = null;
+    radios.forEach(radio => {
+      if (radio.checked) respostaSelecionada = radio.value;
+    });
+    if (!respostaSelecionada) {
+      alert('Por favor, selecione uma alternativa antes de concluir.');
+      return;
+    }
+
+    const correta = gabaritos[id];
+
+    if (!respostas[id]) {
+      concluidas++;
+    }
+    respostas[id] = {
+      resposta: respostaSelecionada,
+      concluida: true
+    };
+
+    atualizar();
+
+    radios.forEach(radio => {
+      radio.disabled = true;
+      const label = radio.parentElement;
+      if (radio.value === correta) {
+        label.style.backgroundColor = '#55efc4';
+      }
+      if (radio.checked && radio.value !== correta) {
+        label.style.backgroundColor = '#ff7675';
+      }
+    });
+
+    salvarEstado();
+
+    verificarFinalizacao();
+  }
+
+  function proximaQuestao(idAtual) {
+    const atual = document.getElementById(`questao-${idAtual}`);
+    const proximo = document.getElementById(`questao-${idAtual + 1}`);
+    if (atual) atual.style.display = 'none';
+    if (proximo) proximo.style.display = 'block';
+  }
+
+  function refazerQuestao(id) {
+    const questao = document.querySelector(`.questao[data-id='${id}']`);
+    const radios = questao.querySelectorAll('input[type="radio"]');
+    radios.forEach(radio => {
+      radio.disabled = false;
+      radio.checked = false;
+      radio.parentElement.style.backgroundColor = '';
+    });
+
+    if (respostas[id] && respostas[id].concluida) {
+      delete respostas[id];
+      concluidas--;
+      atualizar();
+      salvarEstado();
+    }
+  }
+
+  function questaoAnterior(idAtual) {
+    const atual = document.getElementById(`questao-${idAtual}`);
+    const anterior = document.getElementById(`questao-${idAtual - 1}`);
+    if (atual) atual.style.display = 'none';
+    if (anterior) anterior.style.display = 'block';
+  }
+
+  const btnTodas = document.getElementById('btn-todas-questoes');
+  const listaQuestoes = document.getElementById('lista-questoes');
+
+  for (let i = 1; i <= total; i++) {
+    const numBtn = document.createElement('button');
+    numBtn.textContent = i;
+    numBtn.style.cssText = `
+      margin: 3px; padding: 6px 10px; background: #a29bfe; border: none; border-radius: 4px; 
+      cursor: pointer; font-size: 13px; color: white;
+    `;
+    numBtn.onclick = () => {
+      document.querySelectorAll('.questao').forEach(q => q.style.display = 'none');
+      const questaoEscolhida = document.getElementById(`questao-${i}`);
+      if (questaoEscolhida) questaoEscolhida.style.display = 'block';
+      listaQuestoes.style.display = 'none';
+    };
+    listaQuestoes.appendChild(numBtn);
+  }
+
+  btnTodas.onclick = () => {
+    listaQuestoes.style.display = (listaQuestoes.style.display === 'none') ? 'block' : 'none';
+  }
+
+  window.onload = () => {
+    // Restaurar respostas salvas
+    restaurarEstado();
+
+    // Ajustar visibilidade e ativar apenas a primeira questão visível
+    const questoes = document.querySelectorAll('.questao');
+    let primeiraAberta = false;
+    for (let i = 0; i < questoes.length; i++) {
+      const q = questoes[i];
+      const id = parseInt(q.getAttribute('data-id'));
+      if (respostas[id] && respostas[id].concluida) {
+        q.style.display = 'block';  // mostrar para resposta concluída
+      } else if (!primeiraAberta) {
+        q.style.display = 'block'; // abrir primeira não respondida
+        primeiraAberta = true;
+      } else {
+        q.style.display = 'none';
+      }
+    }
+
+    atualizar();
+    verificarFinalizacao();
+  };
+</script>
+
+
+</body>
+</html>
+
